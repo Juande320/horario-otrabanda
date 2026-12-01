@@ -3,6 +3,7 @@
     --color-libre: #4472c4;
     --color-vaca: #e67e22;
     --color-licencia: #e74c3c;
+    --color-medio: #8e44ad;
     --grey-header: #7f7f7f;
 }
 
@@ -30,8 +31,10 @@ body {
     background: #f8f9fa;
     padding: 12px 20px;
     border-radius: 6px;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     border: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .date-picker-group label {
@@ -45,6 +48,40 @@ body {
     font-family: inherit;
     border: 1px solid #cbd5e1;
     border-radius: 4px;
+}
+
+/* Indicador de Guardado */
+.save-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    color: #27ae60;
+    margin-bottom: 15px;
+    font-weight: 500;
+    opacity: 0.45;
+    transition: opacity 0.3s ease;
+}
+
+.save-indicator.saving {
+    opacity: 1;
+}
+
+.save-indicator .spinner {
+    width: 8px;
+    height: 8px;
+    background-color: #2ecc71;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.save-indicator.saving .spinner {
+    animation: pulse 0.6s infinite alternate;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(1.4); opacity: 1; }
 }
 
 /* Encabezado */
@@ -103,7 +140,9 @@ body {
     font-size: 0.95rem;
     color: #333;
     padding: 4px;
+    box-sizing: border-box;
 }
+
 .input-name:focus {
     background: #fff;
     outline: 1px solid #4472c4;
@@ -116,11 +155,11 @@ body {
     border: 1px solid transparent;
     background-color: transparent;
     font-family: inherit;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     text-align-last: center;
     cursor: pointer;
     font-weight: bold;
-    appearance: none; /* Quita la flecha nativa para que luzca limpio como texto */
+    appearance: none;
 }
 
 .shift-select:focus {
@@ -134,6 +173,7 @@ body {
 .color-libre { color: var(--color-libre); }
 .color-vacaciones { color: var(--color-vaca); }
 .color-licencia { color: var(--color-licencia); }
+.color-medio { color: var(--color-medio); font-size: 0.85rem; }
 
 /* Botones */
 .btn-primary {
@@ -150,6 +190,7 @@ body {
 .add-row-container {
     margin-top: 15px;
 }
+
 .btn-add {
     background: #34495e;
     color: white;
@@ -173,6 +214,44 @@ body {
 }
 .btn-delete:hover { color: #e74c3c; }
 
+/* Notificación flotante de Deshacer (Toast) */
+.undo-toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #333;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    z-index: 1000;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.undo-toast.hidden {
+    transform: translateY(100px);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.undo-toast button {
+    background-color: #e74c3c;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+.undo-toast button:hover {
+    background-color: #c0392b;
+}
+
 /* REGLAS CRÍTICAS PARA IMPRESIÓN / GENERAR PDF */
 @media print {
     body {
@@ -191,7 +270,6 @@ body {
         border: none;
         background: transparent;
     }
-    /* Fuerza al navegador a imprimir los colores de texto y fondo */
     * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
