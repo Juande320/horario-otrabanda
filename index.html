@@ -3,13 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control de Horarios Avanzado</title>
+    <title>Horario Otra Banda II</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="schedule-container">
         
+        <!-- Zona de Controles (No saldrá en el PDF) -->
         <div class="control-panel no-print">
             <div class="date-picker-group">
                 <label for="start-date">Fecha de Inicio (Lunes):</label>
@@ -18,6 +19,12 @@
             <button id="btn-pdf" class="btn-primary">Generar PDF / Imprimir</button>
         </div>
 
+        <!-- Indicador de guardado automático -->
+        <div id="save-indicator" class="save-indicator no-print">
+            <span class="spinner"></span> Cambios guardados automáticamente
+        </div>
+
+        <!-- Encabezado del Horario -->
         <div class="schedule-header">
             <h2 contenteditable="true">Horario Otra Banda II</h2>
             <div class="schedule-dates">
@@ -26,14 +33,15 @@
             </div>
         </div>
 
+        <!-- Tabla de Turnos -->
         <table class="schedule-table" id="matrix-table">
             <thead>
                 <tr>
                     <th>NOMBRE</th>
-                    <th class="day-header" data-day="0">lun, 06-jul</th>
-                    <th class="day-header" data-day="1">mar, 07-jul</th>
-                    <th class="day-header" data-day="2">mié, 08-jul</th>
-                    <th class="day-header" data-day="3">jue, 09-jul</th>
+                    <th class="day-header" data-day="0">lun, 6-jul</th>
+                    <th class="day-header" data-day="1">mar, 7-jul</th>
+                    <th class="day-header" data-day="2">mié, 8-jul</th>
+                    <th class="day-header" data-day="3">jue, 9-jul</th>
                     <th class="day-header" data-day="4">vie, 10-jul</th>
                     <th class="day-header" data-day="5">sáb, 11-jul</th>
                     <th class="day-header" data-day="6">dom, 12-jul</th>
@@ -41,79 +49,20 @@
                 </tr>
             </thead>
             <tbody id="table-body">
-                <tr>
-                    <td><input type="text" class="input-name" value="Hamlet Enrique Julian Moni" placeholder="Nombre del empleado"></td>
-                    <td>
-                        <select class="shift-select" onchange="updateSelectColor(this)">
-                            <option value="M" title="Turno de la Mañana">M</option>
-                            <option value="T" title="Turno de la Tarde" selected>T</option>
-                            <option value="Libre" title="Día de Descanso">Libre</option>
-                            <option value="Vacaciones" title="Vacaciones">Vacaciones</option>
-                            <option value="Licencia" title="Licencia Médica">Licencia</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select class="shift-select" onchange="updateSelectColor(this)">
-                            <option value="M" title="Turno de la Mañana">M</option>
-                            <option value="T" title="Turno de la Tarde" selected>T</option>
-                            <option value="Libre" title="Día de Descanso">Libre</option>
-                            <option value="Vacaciones" title="Vacaciones">Vacaciones</option>
-                            <option value="Licencia" title="Licencia Médica">Licencia</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select class="shift-select" onchange="updateSelectColor(this)">
-                            <option value="M" title="Turno de la Mañana" selected>M</option>
-                            <option value="T" title="Turno de la Tarde">T</option>
-                            <option value="Libre" title="Día de Descanso">Libre</option>
-                            <option value="Vacaciones" title="Vacaciones">Vacaciones</option>
-                            <option value="Licencia" title="Licencia Médica">Licencia</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select class="shift-select" onchange="updateSelectColor(this)">
-                            <option value="M" title="Turno de la Mañana">M</option>
-                            <option value="T" title="Turno de la Tarde" selected>T</option>
-                            <option value="Libre" title="Día de Descanso">Libre</option>
-                            <option value="Vacaciones" title="Vacaciones">Vacaciones</option>
-                            <option value="Licencia" title="Licencia Médica">Licencia</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select class="shift-select" onchange="updateSelectColor(this)">
-                            <option value="M" title="Turno de la Mañana" selected>M</option>
-                            <option value="T" title="Turno de la Tarde">T</option>
-                            <option value="Libre" title="Día de Descanso">Libre</option>
-                            <option value="Vacaciones" title="Vacaciones">Vacaciones</option>
-                            <option value="Licencia" title="Licencia Médica">Licencia</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select class="shift-select color-libre" onchange="updateSelectColor(this)">
-                            <option value="M" title="Turno de la Mañana">M</option>
-                            <option value="T" title="Turno de la Tarde">T</option>
-                            <option value="Libre" title="Día de Descanso" selected>Libre</option>
-                            <option value="Vacaciones" title="Vacaciones">Vacaciones</option>
-                            <option value="Licencia" title="Licencia Médica">Licencia</option>
-                        </select>
-                    </td>
-                    <td>
-                        <select class="shift-select" onchange="updateSelectColor(this)">
-                            <option value="M" title="Turno de la Mañana">M</option>
-                            <option value="T" title="Turno de la Tarde" selected>T</option>
-                            <option value="Libre" title="Día de Descanso">Libre</option>
-                            <option value="Vacaciones" title="Vacaciones">Vacaciones</option>
-                            <option value="Licencia" title="Licencia Médica">Licencia</option>
-                        </select>
-                    </td>
-                    <td class="no-print"><button class="btn-delete" onclick="deleteRow(this)">✕</button></td>
-                </tr>
+                <!-- Las filas se cargarán automáticamente desde script.js -->
             </tbody>
         </table>
         
+        <!-- Botón para añadir nuevo empleado -->
         <div class="add-row-container no-print">
             <button id="btn-add-row" class="btn-add"><span>+</span> Agregar Empleado</button>
         </div>
+    </div>
+
+    <!-- Notificación flotante para Deshacer Eliminación -->
+    <div id="undo-toast" class="undo-toast no-print hidden">
+        <span>Empleado eliminado.</span>
+        <button id="btn-undo">Deshacer</button>
     </div>
 
     <script src="script.js"></script>
