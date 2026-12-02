@@ -1,7 +1,8 @@
 let lastDeletedEmployee = null;
 let saveTimeout = null;
+let snowActive = true;
 
-// Datos iniciales por defecto (se muestran si no hay nada guardado aún en el navegador)
+// Datos iniciales por defecto
 const defaultEmployees = [
     { name: "Hamlet Enrique Julian Moni", shifts: ["T", "T", "M", "T", "M", "Libre", "T"] },
     { name: "Juan De Dios Lopez Santana", shifts: ["Libre", "Libre", "T", "M", "T", "M", "Libre"] },
@@ -15,12 +16,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnAddRow = document.getElementById("btn-add-row");
     const btnPDF = document.getElementById("btn-pdf");
     const btnUndo = document.getElementById("btn-undo");
+    const btnSnow = document.getElementById("btn-snow");
     const undoToast = document.getElementById("undo-toast");
 
-    // 1. Cargar datos de la tabla (guardados o por defecto)
+    // 1. Iniciar efecto de nieve navideña
+    createSnowflakes();
+
+    btnSnow.addEventListener("click", () => {
+        const snowContainer = document.getElementById("snow-container");
+        snowActive = !snowActive;
+        snowContainer.style.display = snowActive ? "block" : "none";
+    });
+
+    // 2. Cargar datos de la tabla (guardados o por defecto)
     loadTableData();
 
-    // 2. Cargar y configurar fecha inicial
+    // 3. Cargar y configurar fecha inicial
     const savedDate = localStorage.getItem("schedule-start-date");
     if (savedDate) {
         startDateInput.value = savedDate;
@@ -33,13 +44,13 @@ document.addEventListener("DOMContentLoaded", () => {
         triggerSaveAnimation();
     });
 
-    // 3. Botón para agregar nueva fila (+)
+    // 4. Botón para agregar nueva fila (+)
     btnAddRow.addEventListener("click", () => {
         addNewRow("", Array(7).fill("M"));
         saveTableData();
     });
 
-    // 4. Botón para deshacer eliminación
+    // 5. Botón para deshacer eliminación
     btnUndo.addEventListener("click", () => {
         if (lastDeletedEmployee) {
             addNewRow(lastDeletedEmployee.name, lastDeletedEmployee.shifts);
@@ -49,11 +60,28 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // 5. Botón para generar PDF
+    // 6. Botón para generar PDF
     btnPDF.addEventListener("click", () => {
         window.print();
     });
 });
+
+// Genera copos de nieve suaves en pantalla
+function createSnowflakes() {
+    const snowContainer = document.getElementById("snow-container");
+    const flakes = ["❄", "❅", "❆", "•"];
+    
+    for (let i = 0; i < 35; i++) {
+        const flake = document.createElement("div");
+        flake.className = "snowflake";
+        flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        flake.style.left = Math.random() * 100 + "vw";
+        flake.style.fontSize = (Math.random() * 12 + 10) + "px";
+        flake.style.animationDuration = (Math.random() * 6 + 6) + "s";
+        flake.style.animationDelay = (Math.random() * 5) + "s";
+        snowContainer.appendChild(flake);
+    }
+}
 
 // Construye e inserta una fila con todas las opciones incluyendo Medios Turnos
 function addNewRow(name = "", shifts = []) {

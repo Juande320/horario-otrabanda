@@ -3,20 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Horario Otra Banda II</title>
+    <title>Horario Navideño - Otra Banda II</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+    <!-- Contenedor de nieve cayendo (se oculta al imprimir) -->
+    <div id="snow-container" class="no-print" aria-hidden="true"></div>
+
     <div class="schedule-container">
         
+        <!-- Guirnalda de luces navideñas -->
+        <ul class="lightrope no-print" aria-hidden="true">
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+            <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+        </ul>
+
         <!-- Zona de Controles (No saldrá en el PDF) -->
         <div class="control-panel no-print">
             <div class="date-picker-group">
-                <label for="start-date">Fecha de Inicio (Lunes):</label>
-                <input type="date" id="start-date" value="2026-07-06">
+                <label for="start-date">🎄 Fecha de Inicio (Lunes):</label>
+                <input type="date" id="start-date" value="2026-12-07">
             </div>
-            <button id="btn-pdf" class="btn-primary">Generar PDF / Imprimir</button>
+            <div class="control-buttons">
+                <button id="btn-snow" class="btn-secondary" title="Activar/Desactivar nieve">❄️ Nieve</button>
+                <button id="btn-pdf" class="btn-primary">🎁 Generar PDF / Imprimir</button>
+            </div>
         </div>
 
         <!-- Indicador de guardado automático -->
@@ -26,10 +39,14 @@
 
         <!-- Encabezado del Horario -->
         <div class="schedule-header">
-            <h2 contenteditable="true">Horario Otra Banda II</h2>
+            <div class="title-wrapper">
+                <span class="festive-icon">🎅</span>
+                <h2 contenteditable="true">Horario Otra Banda II</h2>
+                <span class="festive-icon">🎄</span>
+            </div>
             <div class="schedule-dates">
-                <p><strong>Inicio:</strong> <span id="lbl-start-date">06-jul-26</span></p>
-                <p><strong>Final:</strong> <span id="lbl-end-date">12-jul-26</span></p>
+                <p><strong>Inicio:</strong> <span id="lbl-start-date">07-dic-26</span></p>
+                <p><strong>Final:</strong> <span id="lbl-end-date">13-dic-26</span></p>
             </div>
         </div>
 
@@ -38,13 +55,13 @@
             <thead>
                 <tr>
                     <th>NOMBRE</th>
-                    <th class="day-header" data-day="0">lun, 6-jul</th>
-                    <th class="day-header" data-day="1">mar, 7-jul</th>
-                    <th class="day-header" data-day="2">mié, 8-jul</th>
-                    <th class="day-header" data-day="3">jue, 9-jul</th>
-                    <th class="day-header" data-day="4">vie, 10-jul</th>
-                    <th class="day-header" data-day="5">sáb, 11-jul</th>
-                    <th class="day-header" data-day="6">dom, 12-jul</th>
+                    <th class="day-header" data-day="0">lun, 7-dic</th>
+                    <th class="day-header" data-day="1">mar, 8-dic</th>
+                    <th class="day-header" data-day="2">mié, 9-dic</th>
+                    <th class="day-header" data-day="3">jue, 10-dic</th>
+                    <th class="day-header" data-day="4">vie, 11-dic</th>
+                    <th class="day-header" data-day="5">sáb, 12-dic</th>
+                    <th class="day-header" data-day="6">dom, 13-dic</th>
                     <th class="no-print" style="width: 50px;">Acción</th>
                 </tr>
             </thead>
@@ -56,6 +73,11 @@
         <!-- Botón para añadir nuevo empleado -->
         <div class="add-row-container no-print">
             <button id="btn-add-row" class="btn-add"><span>+</span> Agregar Empleado</button>
+        </div>
+
+        <!-- Pie de página festivo sutil para el PDF -->
+        <div class="festive-footer">
+            ✨ ¡Felices Fiestas y Próspero Año Nuevo! ✨
         </div>
     </div>
 
